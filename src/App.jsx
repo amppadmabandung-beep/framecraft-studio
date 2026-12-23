@@ -1941,7 +1941,7 @@ Notes: ${charSheet.notes}`;
                             )}
                           </div>
                         </div>
-
+                        </div>
                         {/* Per-Shot AI Revision & Optimization Toolbar */}
                         <div className="flex flex-wrap items-center gap-1.5 p-2 rounded-lg bg-slate-950/70 border border-slate-800/80">
                           <input
