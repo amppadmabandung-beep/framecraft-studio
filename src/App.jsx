@@ -665,7 +665,7 @@ export default function App() {
 
   const callGeminiImage = async (partsPayload, aspectRatio) => {
     const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
-    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent?key=${apiKey}`;
+    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent`;
     const payload = {
       contents: [{ role: 'user', parts: partsPayload }],
       generationConfig: {
@@ -679,7 +679,10 @@ export default function App() {
       try {
         const res = await fetch(apiUrl, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': apiKey
+          },
           body: JSON.stringify(payload)
         });
         if (!res.ok) {
@@ -981,9 +984,9 @@ Output ONE single photorealistic image in ${setup.ratio} aspect ratio with no te
   };
 
   // --- AI AUTO DIRECTOR HELPERS (Gemini gemini-3-flash-preview) ---
-  const callGeminiJson = async (systemPrompt, userPrompt, responseSchema = null) => {
-    const apiKey = '';
-    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+    const callGeminiJson = async (systemPrompt, userPrompt, responseSchema = null) => {
+    const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
+    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent`;
     const payload = {
       contents: [{ parts: [{ text: userPrompt }] }],
       systemInstruction: { parts: [{ text: systemPrompt }] },
@@ -998,7 +1001,10 @@ Output ONE single photorealistic image in ${setup.ratio} aspect ratio with no te
       try {
         const res = await fetch(apiUrl, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': apiKey
+          },
           body: JSON.stringify(payload)
         });
         if (!res.ok) {
@@ -1954,13 +1960,7 @@ Notes: ${charSheet.notes}`;
                           <button type="button" disabled={!!shotBusy[shot.id] || shot.locked} onClick={() => handleAiReviseShot(pIdx, sIdx, 'lighting')} className="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-cyan-300 text-[10px] cursor-pointer">Lighting</button>
                           <button type="button" disabled={!!shotBusy[shot.id] || shot.locked} onClick={() => handleAiReviseShot(pIdx, sIdx, 'regenerate')} className="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-amber-300 text-[10px] cursor-pointer">Regenerate</button>
                         </div>
-                          {part.shots.length > 1 && (
-                            <button onClick={() => removeShot(pIdx, sIdx)} className="text-slate-500 hover:text-rose-400 p-1 cursor-pointer" title="Hapus Shot">
-                              <Trash2 className="w-3.5 h-3.5" />
-                            </button>
-                          )}
-                        </div>
-
+        
                         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 pt-1">
                           <EditableSelect label="Shot Size" value={shot.shotSize || 'Medium Shot (MS)'} onChange={(val) => updateShot(pIdx, sIdx, 'shotSize', val)} options={SHOT_SIZE_PRESETS} />
                           <EditableSelect label="Camera Angle" value={shot.angle || 'Eye-level (Friend POV)'} onChange={(val) => updateShot(pIdx, sIdx, 'angle', val)} options={CAMERA_ANGLE_PRESETS} />
